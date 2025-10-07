@@ -1,0 +1,85 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: g++ build active file",
+            "command": "/usr/bin/g++",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "-Wall",
+                "-Wextra",
+                "-std=c++17",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}_executable",
+                "-lm"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Task generated for C++ compilation with math library and debug symbols"
+        },
+        {
+            "type": "shell",
+            "label": "Clean Build",
+            "command": "rm",
+            "args": [
+                "-f",
+                "${workspaceFolder}/*_executable",
+                "${workspaceFolder}/*.o"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "detail": "Remove compiled executables and object files"
+        },
+        {
+            "type": "shell",
+            "label": "Run Lab2",
+            "command": "${workspaceFolder}/lab2_executable",
+            "args": [
+                "flowers.bmp",
+                "output.bmp", 
+                "2"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "test",
+            "dependsOn": "C/C++: g++ build active file",
+            "detail": "Build and run lab2 with default arguments"
+        },
+        {
+            "type": "shell",
+            "label": "Build Release",
+            "command": "/usr/bin/g++",
+            "args": [
+                "-O3",
+                "-DNDEBUG",
+                "-std=c++17",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}_release",
+                "-lm"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build",
+            "detail": "Build optimized release version without debug symbols"
+        }
+    ]
+}

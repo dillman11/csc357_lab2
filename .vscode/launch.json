@@ -1,0 +1,79 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug C++ Lab2",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/lab2_executable",
+            "args": ["images/jar.bmp", "output.bmp", "lightness", ".2"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "C/C++: g++ build active file",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "logging": {
+                "moduleLoad": false,
+                "trace": false,
+                "engineLogging": false,
+                "programOutput": true,
+                "exceptions": true
+            }
+        },
+        {
+            "name": "Debug with Custom Args",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/lab2_executable",
+            "args": ["${input:inputFile}", "${input:outputFile}", "${input:correctionFactor}"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "C/C++: g++ build active file",
+            "miDebuggerPath": "/usr/bin/gdb"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "inputFile",
+            "description": "Input bitmap file",
+            "default": "flowers.bmp",
+            "type": "promptString"
+        },
+        {
+            "id": "outputFile", 
+            "description": "Output bitmap file",
+            "default": "output.bmp",
+            "type": "promptString"
+        },
+        {
+            "id": "correctionFactor",
+            "description": "Correction factor (integer)",
+            "default": "2",
+            "type": "promptString"
+        }
+    ]
+}
